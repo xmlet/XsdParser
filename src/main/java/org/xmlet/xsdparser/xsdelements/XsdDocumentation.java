@@ -6,6 +6,7 @@ import org.xmlet.xsdparser.xsdelements.elementswrapper.ReferenceBase;
 import org.xmlet.xsdparser.xsdelements.visitors.XsdAbstractElementVisitor;
 
 import jakarta.validation.constraints.NotNull;
+import java.util.HashMap;
 import java.util.Map;
 
 /**
@@ -35,6 +36,13 @@ public class XsdDocumentation extends XsdAnnotationChildren {
     public void accept(XsdAbstractElementVisitor xsdAbstractElementVisitor) {
         super.accept(xsdAbstractElementVisitor);
         xsdAbstractElementVisitor.visit(this);
+    }
+
+    @Override
+    public XsdDocumentation clone(@NotNull Map<String, String> attributes) {
+        XsdDocumentation copy = new XsdDocumentation(parser, new HashMap<>(attributes));
+        copyContentTo(copy);
+        return copy;
     }
 
     public static ReferenceBase parse(@NotNull ParseData parseData){

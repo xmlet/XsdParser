@@ -7,6 +7,7 @@ import org.xmlet.xsdparser.xsdelements.visitors.XsdAbstractElementVisitor;
 
 import jakarta.validation.constraints.NotNull;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.function.Function;
@@ -56,6 +57,18 @@ public class XsdAnnotation extends XsdIdentifierElements {
 
     public void add(XsdDocumentation documentation){
         documentations.add(documentation);
+    }
+
+    @Override
+    public XsdAnnotation clone(@NotNull Map<String, String> attributes) {
+        XsdAnnotation copy = new XsdAnnotation(parser, new HashMap<>(attributes), visitorFunction);
+        for (XsdAppInfo appInfo : appInfoList) {
+            copy.add((XsdAppInfo) appInfo.clone(appInfo.getAttributesMap(), copy));
+        }
+        for (XsdDocumentation documentation : documentations) {
+            copy.add((XsdDocumentation) documentation.clone(documentation.getAttributesMap(), copy));
+        }
+        return copy;
     }
 
     public static ReferenceBase parse(@NotNull ParseData parseData){

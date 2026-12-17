@@ -308,6 +308,10 @@ public class XsdElement extends XsdNamedElements {
 
         XsdElement elementCopy = new XsdElement(this.parent, this.parser, placeHolderAttributes, visitorFunction);
 
+        if (getAnnotation() != null) {
+            elementCopy.setAnnotation((XsdAnnotation) getAnnotation().clone(getAnnotation().getAttributesMap(), elementCopy));
+        }
+
         if (this.simpleType != null){
             elementCopy.simpleType = ReferenceBase.clone(parser, this.simpleType, elementCopy);
         }

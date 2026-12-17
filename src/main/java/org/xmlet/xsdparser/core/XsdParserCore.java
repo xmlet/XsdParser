@@ -33,6 +33,7 @@ import org.xmlet.xsdparser.core.utils.UnsolvedReferenceItem;
 import org.xmlet.xsdparser.xsdelements.DerivationValidation;
 import org.xmlet.xsdparser.xsdelements.SchemaConstraintValidation;
 import org.xmlet.xsdparser.xsdelements.XsdAbstractElement;
+import org.xmlet.xsdparser.xsdelements.XsdAnnotation;
 import org.xmlet.xsdparser.xsdelements.XsdComplexType;
 import org.xmlet.xsdparser.xsdelements.XsdElement;
 import org.xmlet.xsdparser.xsdelements.XsdImport;
@@ -780,7 +781,11 @@ public abstract class XsdParserCore {
 			Map<String, String> attributesMap = unsolvedReference.getElement().getAttributesMap();
 			XsdNamedElements substitutionElement = (XsdNamedElements) concreteElement.getElement()
 					.clone(attributesMap, unsolvedReference.getElement().getParent());
-			substitutionElement.setAnnotation(unsolvedReference.getElement().getAnnotation());
+
+			XsdAnnotation annotation = unsolvedReference.getElement().getAnnotation();
+			if (annotation != null) {
+				substitutionElement.setAnnotation((XsdAnnotation) annotation.clone(annotation.getAttributesMap(), substitutionElement));
+			}
 			
 			substitutionElementWrapper = (NamedConcreteElement) ReferenceBase.createFromXsd(substitutionElement);
 		}

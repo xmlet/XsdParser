@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:tns="urn:element-reference-annotations"
+           targetNamespace="urn:element-reference-annotations">
+
+  <xs:element name="root">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element ref="tns:annotatedElement" minOccurs="0" maxOccurs="unbounded"/>
+        <xs:element ref="tns:annotatedElement"/>
+        <xs:element ref="tns:annotatedElement">
+          <xs:annotation>
+            <xs:documentation>Reference documentation</xs:documentation>
+            <xs:appinfo>Reference appinfo</xs:appinfo>
+          </xs:annotation>
+        </xs:element>
+        <xs:element ref="tns:annotatedElement">
+          <xs:annotation/>
+        </xs:element>
+        <xs:element ref="tns:unannotatedElement"/>
+        <xs:element ref="tns:unannotatedElement">
+          <xs:annotation>
+            <xs:documentation>Reference documentation</xs:documentation>
+          </xs:annotation>
+        </xs:element>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+
+  <xs:element name="annotatedElement" type="xs:string">
+    <xs:annotation>
+      <xs:documentation>Declaration documentation</xs:documentation>
+      <xs:appinfo>Declaration appinfo</xs:appinfo>
+    </xs:annotation>
+  </xs:element>
+
+  <xs:element name="unannotatedElement" type="xs:string"/>
+</xs:schema>

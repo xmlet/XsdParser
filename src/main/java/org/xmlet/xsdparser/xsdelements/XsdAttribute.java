@@ -188,6 +188,10 @@ public class XsdAttribute extends XsdNamedElements {
 
         XsdAttribute elementCopy = new XsdAttribute(this.parent, this.parser, placeHolderAttributes, visitorFunction);
 
+        if (getAnnotation() != null) {
+            elementCopy.setAnnotation((XsdAnnotation) getAnnotation().clone(getAnnotation().getAttributesMap(), elementCopy));
+        }
+
         elementCopy.simpleType = ReferenceBase.clone(parser, this.simpleType, elementCopy);
         elementCopy.type = this.type;
         elementCopy.cloneOf = this;

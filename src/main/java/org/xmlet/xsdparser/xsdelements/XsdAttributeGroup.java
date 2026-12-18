@@ -120,6 +120,10 @@ public class XsdAttributeGroup extends XsdNamedElements {
 
         XsdAttributeGroup elementCopy = new XsdAttributeGroup(this.parent, this.parser, placeHolderAttributes, visitorFunction);
 
+        if (getAnnotation() != null) {
+            elementCopy.setAnnotation((XsdAnnotation) getAnnotation().clone(getAnnotation().getAttributesMap(), elementCopy));
+        }
+
         elementCopy.attributes = this.attributes.stream().map(attributeReference -> ReferenceBase.clone(parser, attributeReference, elementCopy)).collect(Collectors.toList());
         elementCopy.attributeGroups = this.attributeGroups.stream().map(attributeGroupReference -> ReferenceBase.clone(parser, attributeGroupReference, elementCopy)).collect(Collectors.toList());
 

@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:tns="urn:attribute-group-reference-annotations"
+           targetNamespace="urn:attribute-group-reference-annotations">
+
+  <xs:element name="inheritingElement">
+    <xs:complexType>
+      <xs:group ref="tns:annotatedGroup"/>
+      <xs:attribute ref="tns:annotatedAttribute"/>
+      <xs:attributeGroup ref="tns:annotatedAttributeGroup"/>
+    </xs:complexType>
+  </xs:element>
+
+  <xs:element name="overridingElement">
+    <xs:complexType>
+      <xs:group ref="tns:annotatedGroup">
+        <xs:annotation>
+          <xs:documentation>Reference documentation</xs:documentation>
+          <xs:appinfo>Reference appinfo</xs:appinfo>
+        </xs:annotation>
+      </xs:group>
+      <xs:attribute ref="tns:annotatedAttribute">
+        <xs:annotation>
+          <xs:documentation>Reference documentation</xs:documentation>
+          <xs:appinfo>Reference appinfo</xs:appinfo>
+        </xs:annotation>
+      </xs:attribute>
+      <xs:attributeGroup ref="tns:annotatedAttributeGroup">
+        <xs:annotation>
+          <xs:documentation>Reference documentation</xs:documentation>
+          <xs:appinfo>Reference appinfo</xs:appinfo>
+        </xs:annotation>
+      </xs:attributeGroup>
+    </xs:complexType>
+  </xs:element>
+
+  <xs:group name="annotatedGroup">
+    <xs:annotation>
+      <xs:documentation>Group documentation</xs:documentation>
+      <xs:appinfo>Group appinfo</xs:appinfo>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element name="groupedElement" type="xs:string"/>
+    </xs:sequence>
+  </xs:group>
+
+  <xs:attribute name="annotatedAttribute" type="xs:string">
+    <xs:annotation>
+      <xs:documentation>Attribute documentation</xs:documentation>
+      <xs:appinfo>Attribute appinfo</xs:appinfo>
+    </xs:annotation>
+  </xs:attribute>
+
+  <xs:attributeGroup name="annotatedAttributeGroup">
+    <xs:annotation>
+      <xs:documentation>AttributeGroup documentation</xs:documentation>
+      <xs:appinfo>AttributeGroup appinfo</xs:appinfo>
+    </xs:annotation>
+    <xs:attribute name="groupedAttribute" type="xs:string"/>
+  </xs:attributeGroup>
+</xs:schema>

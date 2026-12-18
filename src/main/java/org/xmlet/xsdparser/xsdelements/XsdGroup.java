@@ -155,6 +155,10 @@ public class XsdGroup extends XsdNamedElements {
 
         XsdGroup elementCopy = new XsdGroup(this.parent, this.parser, placeHolderAttributes, visitorFunction);
 
+        if (getAnnotation() != null) {
+            elementCopy.setAnnotation((XsdAnnotation) getAnnotation().clone(getAnnotation().getAttributesMap(), elementCopy));
+        }
+
         if (this.childElement != null){
             elementCopy.childElement = (XsdMultipleElements) this.childElement.clone(this.childElement.getAttributesMap(), elementCopy);
         }

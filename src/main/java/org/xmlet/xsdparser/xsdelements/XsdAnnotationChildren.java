@@ -42,6 +42,10 @@ public abstract class XsdAnnotationChildren extends XsdAbstractElement {
         }
     }
 
+    void copyContentTo(XsdAnnotationChildren copy) {
+        copy.content = content;
+    }
+
     /**
      * @return Always returns a {@link VisitorNotFoundException} since the descendants of this class shouldn't be
      * visited since they aren't allowed to have children.

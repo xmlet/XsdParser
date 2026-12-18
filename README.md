@@ -1,5 +1,5 @@
 
-[![Maven Central](https://img.shields.io/maven-central/v/com.github.xmlet/xsdParser.svg)](https://search.maven.org/#artifactdetails%7Ccom.github.xmlet%7CxsdParser%7C1.3.1%7Cjar)
+[![Maven Central](https://img.shields.io/maven-central/v/com.github.xmlet/xsdParser.svg)](https://search.maven.org/#artifactdetails%7Ccom.github.xmlet%7CxsdParser%7C1.3.2%7Cjar)
 
 # XsdParser
 
@@ -41,7 +41,7 @@ public class XsdAnnotation extends XsdAbstractElement {
 <dependency>
     <groupId>com.github.xmlet</groupId>
     <artifactId>xsdParser</artifactId>
-    <version>1.3.1</version>
+    <version>1.3.2</version>
 </dependency>
 ```
 
@@ -328,6 +328,20 @@ class XsdComplexContentVisitor extends XsdAnnotatedElementsVisitor {
 
 
 ## Changelog
+
+### 1.3.2
+
+<div align="justify">
+    <ul>
+        <li>
+            <a href="https://github.com/xmlet/XsdParser/pull/92" title="Preserve annotations when resolving element references">Details</a> - Preserve annotations when resolving element references. Contribution by <a href="https://github.com/Assenteller" title="Assenteller">Assenteller</a>.
+        </li>
+    </ul>
+</div>
+
+### Fixed
+
+- Resolved `xs:attribute`, `xs:group` and `xs:attributeGroup` references keep the annotation of their declaration when they don't have their own.
 
 ### 1.3.1
 
